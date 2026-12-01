@@ -67,6 +67,12 @@ After a successful cross-table **Expand** operation, the application displays a 
 
 Local work is measured with per-thread CPU time. Remote command work is clocked on the Linux server, and expansion statements are clocked inside PostgreSQL. SSH connection and result-return transit are therefore excluded from the measured processing total. The report can be exported as a UTF-8 `.txt` file.
 
+## Optional CSV reconciliation before database imports
+
+When two CSV exports should contain the same records, compare them before importing: confirm UTF-8 encoding and matching column names, choose a stable unique key, isolate duplicate keys, and review missing or changed rows. Do not silently merge duplicate identifiers or overwrite source files.
+
+For teams that prefer a packaged offline tool, [CSV Reconcile Guard](https://mhamedasskoure.gumroad.com/l/lssaj/GUARD20?utm_source=github&utm_medium=readme&utm_campaign=csv_reconcile_dec2026&utm_content=postgres_import_preflight) is a separate paid Python 3.10+ CLI for exact-key CSV comparison and discrepancy reporting. The regular listed price is $24; the GUARD20 promotion is $19.20 before applicable taxes while the code remains valid. It does not automatically correct records or import them into PostgreSQL. Review the listing and checkout for current terms. This optional product is not required to install or use PostgreSQL Data Manager.
+
 ## Main dependencies
 
 - CustomTkinter
