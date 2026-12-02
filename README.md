@@ -1,6 +1,8 @@
-# PostgreSQL Data Manager
+# PostgreSQL Data Manager — Python Desktop Database Administration over SSH
 
-PostgreSQL Data Manager is a desktop application for browsing and administering PostgreSQL databases through an SSH connection. It includes table previews, imports, version history, controlled destructive actions, data-dictionary tooling, dumps, restores, and role management.
+PostgreSQL Data Manager is a Python desktop application for PostgreSQL database administration over SSH. Browse tables, preview data, import datasets, manage version history, review controlled destructive actions, maintain a data dictionary, run dumps and restores, and manage database roles. The repository also provides a deterministic synthetic Kaggle challenge database generator and SQL expansion performance reporting.
+
+**Explore the project:** [PostgreSQL setup](#postgresql-setup) · [Local installation](#local-installation) · [Synthetic challenge database](#synthetic-challenge-database) · [Expansion performance report](#expansion-performance-report).
 
 ## PostgreSQL setup
 
@@ -71,7 +73,7 @@ Local work is measured with per-thread CPU time. Remote command work is clocked 
 
 When two CSV exports should contain the same records, compare them before importing: confirm UTF-8 encoding and matching column names, choose a stable unique key, isolate duplicate keys, and review missing or changed rows. Do not silently merge duplicate identifiers or overwrite source files.
 
-For teams that prefer a packaged offline tool, [CSV Reconcile Guard](https://mhamedasskoure.gumroad.com/l/lssaj/GUARD20?utm_source=github&utm_medium=readme&utm_campaign=csv_reconcile_dec2026&utm_content=postgres_import_preflight) is a separate paid Python 3.10+ CLI for exact-key CSV comparison and discrepancy reporting. The regular listed price is $24; the GUARD20 promotion is $19.20 before applicable taxes while the code remains valid. It does not automatically correct records or import them into PostgreSQL. Review the listing and checkout for current terms. This optional product is not required to install or use PostgreSQL Data Manager.
+The optional commercial CSV comparison tool is not promoted while acceptance checks are pending. The free pre-import checklist above remains available.
 
 ## Main dependencies
 
