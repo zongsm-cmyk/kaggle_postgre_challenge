@@ -2,7 +2,7 @@
 
 PostgreSQL Data Manager is a Python desktop application for PostgreSQL database administration over SSH. Browse tables, preview data, import datasets, manage version history, review controlled destructive actions, maintain a data dictionary, run dumps and restores, and manage database roles. The repository also provides a deterministic synthetic Kaggle challenge database generator and SQL expansion performance reporting.
 
-**Explore the project:** [PostgreSQL setup](#postgresql-setup) · [Local installation](#local-installation) · [Synthetic challenge database](#synthetic-challenge-database) · [Expansion performance report](#expansion-performance-report).
+**Explore the project:** [PostgreSQL setup](#postgresql-setup) · [Local installation](#local-installation) · [Synthetic challenge database](#synthetic-challenge-database) · [Expansion performance report](#expansion-performance-report) · [FAQ](#frequently-asked-questions).
 
 ## PostgreSQL setup
 
@@ -82,6 +82,32 @@ The optional commercial CSV comparison tool is not promoted while acceptance che
 - pandas
 - ReportLab
 - openpyxl and xlrd for Excel imports
+
+## Frequently asked questions
+
+### What is PostgreSQL Data Manager?
+
+A Python desktop application for administering PostgreSQL databases over SSH. It supports table previews, data imports, version history, role management, database dumps and restores. See the [project setup](#postgresql-setup).
+
+### What do I need to connect to PostgreSQL over SSH?
+
+A reachable SSH server with PostgreSQL command-line tools (`psql`, `pg_dump` and `pg_restore`), and a PostgreSQL role with access to the control database and schema. Python 3.10 or newer is recommended for the desktop application. Review [installation](#local-installation) and [database permissions](#postgresql-setup) before connecting.
+
+### Can I import Excel files and check CSV data before importing?
+
+The project lists pandas, openpyxl and xlrd among its dependencies for data handling and Excel imports. For CSV exports, use the [pre-import reconciliation checklist](#optional-csv-reconciliation-before-database-imports) to review encoding, column names, stable keys and discrepancies before importing.
+
+### How can I generate synthetic PostgreSQL data for a Kaggle challenge?
+
+The repository includes [generate_database.py](./generate_database.py), a deterministic synthetic database generator for `kaggle_challenge`. The [generator guide](./GENERATE_DATABASE_README.md) documents Linux setup, the SSH tunnel, resume behavior and SQL expansion recipes.
+
+### What does the SQL expansion performance report measure?
+
+It reports preflight work, locks, statements, affected rows, commits and interface refresh. Local CPU time, remote command work and PostgreSQL statement timings are measured separately from SSH connection and result-return transit. See the [expansion performance report](#expansion-performance-report). These measurements do not establish a guaranteed speedup.
+
+### Is PostgreSQL Data Manager open source?
+
+The repository is licensed under [Apache License 2.0](./LICENSE). Start with the [local installation guide](#local-installation) and review the requirements for your environment.
 
 ## License
 
