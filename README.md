@@ -4,6 +4,16 @@ PostgreSQL Data Manager is a Python desktop application for PostgreSQL database 
 
 **Explore the project:** [PostgreSQL setup](#postgresql-setup) · [Local installation](#local-installation) · [Synthetic challenge database](#synthetic-challenge-database) · [Expansion performance report](#expansion-performance-report) · [FAQ](#frequently-asked-questions).
 
+## Evaluate PostgreSQL database management workflows
+
+Looking for a PostgreSQL database administration tool for a small data engineering team? Use this open-source desktop project to evaluate the following workflows in a test environment before considering adoption.
+
+| Evaluation need | Where to start | What to verify |
+| --- | --- | --- |
+| PostgreSQL database import tool for Excel datasets | [Local installation](#local-installation) and [pre-import data checks](#optional-csv-reconciliation-before-database-imports) | Column types, row counts and duplicate identifiers before importing. |
+| PostgreSQL backup and restore over SSH | [Database setup and server requirements](#postgresql-setup) | Required permissions, server-side dump tools and a successful restore into a separate test database. |
+| Synthetic PostgreSQL test data and SQL performance analysis | [Database generator](#synthetic-challenge-database) and [expansion performance report](#expansion-performance-report) | Reproducibility, affected rows and comparable timing measurements; no guaranteed speedup. |
+
 ## PostgreSQL setup
 
 The application uses two different PostgreSQL objects:
